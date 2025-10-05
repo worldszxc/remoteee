@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    /* Core Dragon Ball Color Palette */
+    --background: 220 15% 6%;
+    --foreground: 35 100% 85%;
+
+    --card: 220 13% 9%;
+    --card-foreground: 35 100% 85%;
+
+    --popover: 220 13% 9%;
+    --popover-foreground: 35 100% 85%;
+
+    /* Saiyan Orange Primary */
+    --primary: 25 100% 50%;
+    --primary-foreground: 220 15% 6%;
+
+    /* Namekian Green Secondary */
+    --secondary: 142 76% 36%;
+    --secondary-foreground: 35 100% 85%;
+
+    --muted: 220 13% 15%;
+    --muted-foreground: 220 9% 46%;
+
+    /* Mystic Blue Accent */
+    --accent: 200 100% 50%;
+    --accent-foreground: 220 15% 6%;
+
+    /* Destructive Red */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 35 100% 85%;
+
+    --border: 220 13% 15%;
+    --input: 220 13% 12%;
+    --ring: 25 100% 50%;
+
+    /* Dragon Ball Specific Colors */
+    --ki-aura: 60 100% 70%;
+    --power-glow: 25 100% 65%;
+    --energy-blue: 200 100% 65%;
+    --fighting-red: 0 100% 65%;
+    --earth-green: 142 76% 46%;
+    --space-purple: 270 100% 65%;
+
+    /* Gradients */
+    --gradient-ki: linear-gradient(135deg, hsl(var(--ki-aura)), hsl(var(--power-glow)));
+    --gradient-power: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--energy-blue)));
+    --gradient-card: linear-gradient(135deg, hsl(var(--card)), hsl(220 13% 12%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 15% 6%), hsl(220 13% 9%));
+    --gradient-dynamic: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--energy-blue)), hsl(var(--ki-aura)), hsl(var(--primary)));
+
+    /* Shadows & Effects */
+    --shadow-ki: 0 0 30px hsl(var(--ki-aura) / 0.3);
+    --shadow-power: 0 8px 32px hsl(var(--primary) / 0.2);
+    --shadow-card: 0 4px 24px hsl(220 15% 3% / 0.4);
+    --glow-intense: 0 0 20px hsl(var(--primary) / 0.6);
+    --glow-hover: 0 0 40px hsl(var(--primary) / 0.4);
+
+    /* Animation Utilities */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 12px;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 5px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+  
+  #lovable-badge {
+    display: none !important;
+  }
+
+  /* Custom Animations for Dynamic Feel */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.6); }
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-gradient-shift {
+    animation: gradient-shift 3s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-power);
+  }
+
+  .hover-glow:hover {
+    box-shadow: var(--glow-hover);
+    transition: var(--transition-smooth);
+  }
+
+  /* Enhanced animations for fluidity */
+  @keyframes ki-pulse {
+    0%, 100% { 
+      opacity: 1; 
+      transform: scale(1);
+    }
+    50% { 
+      opacity: 0.8; 
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes power-surge {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+    }
+    50% { 
+      box-shadow: 0 0 40px hsl(var(--primary) / 0.8), 0 0 60px hsl(var(--energy-blue) / 0.6);
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-ki-pulse {
+    animation: ki-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-power-surge {
+    animation: power-surge 2s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out;
+  }
+
+  /* Smooth transitions for all interactive elements */
+  button, a, [role="button"] {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Glass morphism effect */
+  .glass-card {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  /* Gradient text utility */
+  .text-gradient-dragon {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--energy-blue)), hsl(var(--ki-aura)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 3s ease infinite;
+    background-size: 200% 200%;
+  }
+}
